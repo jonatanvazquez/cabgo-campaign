@@ -19,8 +19,8 @@ async function getCabgoLeads(): Promise<Recipient[]> {
       ORDER BY created_at DESC
     `
 
-    return leads.map((r: { email: string }) => ({
-      email: r.email.toLowerCase().trim(),
+    return leads.map((r) => ({
+      email: (r.email as string).toLowerCase().trim(),
       source: 'leads'
     }))
   } catch (error) {

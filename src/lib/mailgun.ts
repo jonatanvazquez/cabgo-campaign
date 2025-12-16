@@ -23,7 +23,8 @@ interface SendEmailParams {
 
 export async function sendEmail({ to, subject, html, text, scheduledFor }: SendEmailParams) {
   try {
-    const messageData: Record<string, unknown> = {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const messageData: any = {
       from: `Cabgo <${FROM_EMAIL}>`,
       to: [to],
       subject,
